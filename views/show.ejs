@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Users</title>
+</head>
+
+<body>
+    <h2>DATABASE</h2>
+    <br>
+    <button type="submit"><a href="http://localhost:8080/user/new">Create newUser</a></button><br><br>
+    <table border="2">
+        <tr>
+            <th>Name</th>
+            <th>Id</th>
+            <th>Email</th>
+            <th>Username</th>
+        </tr>
+
+
+        <% for (let user of result) { %>
+            <tr>
+                <td>
+                    <%= user.name %>
+                </td>
+                <td>
+                    <%= user.id %>
+                </td>
+                <td>
+                    <%= user.email %>
+                </td>
+                <td>
+                    <%= user.username %>
+                </td>
+                <td>
+                    <form method="GET" action="/user/<%=user.id%>/edit">
+                        <button>Edit Form!</button>
+                    </form>
+                </td>
+                <td>
+                    <form method="get" action="/user/<%=user.id%>/delete">
+                        <button type="submit">DELETE</button>
+                    </form>
+                </td>
+            </tr>
+
+            <% } %>
+
+
+    </table>
+</body>
+
+</html>
